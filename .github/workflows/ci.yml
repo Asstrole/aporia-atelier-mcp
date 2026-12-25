@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Byte-compile check
+        run: python3 -m compileall -q src tests
+      - name: Run unit tests
+        env:
+          PYTHONPATH: src
+        run: python3 -m unittest discover -s tests -v
+      - name: Zero-PII gate
+        run: python3 scripts/pii_gate.py
+      - name: Publish verification summary
+        run: |
+          {
+            echo "### Build & Test Verification Summary"
+            echo ""
+            echo "- **Python Runtime:** $(python3 --version)"
+            echo "- **Stdlib Byte-Compile, Unit Tests & Zero-PII Gate:** Passed (0 third-party dependencies)"
+            echo ""
+            echo "#### Package Metadata SHA-256 Checksums"
+            echo ""
+            echo "| Release Asset | Algorithm | Checksum |"
+            echo "| :--- | :---: | :--- |"
+            for f in pyproject.toml CITATION.cff; do
+              echo "| \`$f\` | SHA-256 | \`$(sha256sum "$f" | awk '{print $1}')\` |"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"

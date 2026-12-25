@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "aporia-atelier": {
+      "command": "python3",
+      "args": ["-m", "aporia_atelier_mcp"],
+      "env": {
+        "PYTHONPATH": "/path/to/aporia-atelier-mcp/src",
+        "OBSIDIAN_VAULT_PATH": "/path/to/your/vault",
+        "ZOTERO_DATA_DIR": "/path/to/Zotero"
+      }
+    }
+  }
+}

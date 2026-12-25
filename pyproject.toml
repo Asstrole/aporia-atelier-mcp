@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aporia-atelier-mcp"
+version = "1.2.0"
+description = "Local-first stdio MCP server and opt-in localhost HTTP bridge unifying Zotero, NotebookLM citation-anchored packets, and Obsidian scholarly research vaults (stdlib only)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Asstrole" }]
+keywords = ["mcp", "zotero", "obsidian", "notebooklm", "research", "stdio"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Asstrole/aporia-atelier-mcp"
+Repository = "https://github.com/Asstrole/aporia-atelier-mcp"
+Issues = "https://github.com/Asstrole/aporia-atelier-mcp/issues"
+
+[project.scripts]
+aporia-atelier-mcp = "aporia_atelier_mcp.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 280" width="920" height="280" role="img" aria-label="Aporia Atelier MCP End-to-End Workflows across Zotero, NotebookLM, and Obsidian">
+  <defs>
+    <linearGradient id="mcp-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#060810"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="920" height="280" rx="14" fill="url(#mcp-bg)" stroke="#24324a" stroke-width="1.5"/>
+
+  <rect x="20" y="16" width="880" height="42" rx="9" fill="#0f172a" stroke="#1e293b"/>
+  <circle cx="42" cy="37" r="8" fill="#8b5cf6"/>
+  <text x="58" y="33" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700">Aporia Atelier MCP (v1.2.0) — 33 Tools · 6 Resources + Zotero Loopback Across Antigravity, Claude, Cursor, VS Code &amp; Ollama</text>
+  <text x="58" y="48" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="10.5">Python 3.10+ stdlib only · Loopback-locked HTTP + stdio · Offline zotero.sqlite RO fallback · Symlink-confined Vault reader</text>
+
+  <rect x="20" y="72" width="276" height="188" rx="11" fill="#0f172a" stroke="#ef4444" stroke-opacity="0.55"/>
+  <text x="36" y="96" fill="#fca5a5" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700">WORKFLOW A · ZOTERO RESEARCH</text>
+  <text x="36" y="116" fill="#f1f5f9" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">16 Zotero Library Tools</text>
+  <text x="36" y="138" fill="#cbd5e1" font-family="monospace" font-size="10">search -&gt; get_by_citekey -&gt; get_annotations</text>
+  <text x="36" y="156" fill="#cbd5e1" font-family="monospace" font-size="10">get_fulltext -&gt; format (APA 7 / BibTeX)</text>
+  <text x="36" y="174" fill="#6ee7b7" font-family="monospace" font-size="10">create_note / edit_tags (guarded writes)</text>
+  <text x="36" y="206" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="10">Falls back to immutable read-only zotero.sqlite</text>
+  <text x="36" y="222" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="10">when Zotero Desktop is closed.</text>
+
+  <rect x="322" y="72" width="276" height="188" rx="11" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.55"/>
+  <text x="338" y="96" fill="#7dd3fc" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700">WORKFLOW B · NOTEBOOKLM LOOP</text>
+  <text x="338" y="116" fill="#f1f5f9" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">7 Packet &amp; Ledger Tools</text>
+  <text x="338" y="138" fill="#cbd5e1" font-family="monospace" font-size="10">compile_notebooklm_packet ([p. X | @key])</text>
+  <text x="338" y="156" fill="#cbd5e1" font-family="monospace" font-size="10">delta_notebooklm_packet (new items only)</text>
+  <text x="338" y="174" fill="#6ee7b7" font-family="monospace" font-size="10">save_notebooklm_synthesis -&gt; Zotero note</text>
+  <text x="338" y="206" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="10">Never marks ledger synced until upload is</text>
+  <text x="338" y="222" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="10">confirmed; preserves exact page anchors.</text>
+
+  <rect x="624" y="72" width="276" height="188" rx="11" fill="#0f172a" stroke="#a78bfa" stroke-opacity="0.55"/>
+  <text x="640" y="96" fill="#c4b5fd" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700">WORKFLOW C · SUITE INTELLIGENCE</text>
+  <text x="640" y="116" fill="#f1f5f9" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">10 Read-Only Suite &amp; Chronicle Tools</text>
+  <text x="640" y="138" fill="#cbd5e1" font-family="monospace" font-size="10">get_pipeline_cohesion · get_study_chronicle</text>
+  <text x="640" y="156" fill="#cbd5e1" font-family="monospace" font-size="10">search_coded_segments (#subcode + slots)</text>
+  <text x="640" y="174" fill="#6ee7b7" font-family="monospace" font-size="10">list_analytical_memos · provenance_summary</text>
+  <text x="640" y="206" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="10">Blocks .obsidian secrets, .git, .env, and</text>
+  <text x="640" y="222" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="10">symlink escapes outside OBSIDIAN_VAULT_PATH.</text>
+</svg>

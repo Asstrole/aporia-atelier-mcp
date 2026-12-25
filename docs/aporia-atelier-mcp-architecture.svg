@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" width="820" height="260" role="img" aria-label="Aporia Atelier MCP server architecture">
+  <defs>
+    <linearGradient id="mcp-hub" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#155e75"/>
+    </linearGradient>
+    <linearGradient id="mcp-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b101b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="819" height="259" rx="14" fill="url(#mcp-bg)" stroke="#24324a"/>
+  <text x="28" y="34" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700">Aporia Atelier MCP — Local-First Stdio Server &amp; Loopback HTTP Bridge</text>
+  <text x="28" y="54" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="12">Pure Python 3.10+ stdlib · Zero external deps · Read-only SQLite fallback · Path-confined &amp; secret-safe</text>
+
+  <rect x="28" y="78" width="186" height="154" rx="10" fill="#111827" stroke="#334155"/>
+  <text x="44" y="102" fill="#67e8f9" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">1. MCP CLIENTS</text>
+  <circle cx="48" cy="126" r="4" fill="#67e8f9"/>
+  <text x="60" y="130" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11.5">Antigravity / Claude</text>
+  <circle cx="48" cy="152" r="4" fill="#38bdf8"/>
+  <text x="60" y="156" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11.5">Cursor / VS Code</text>
+  <circle cx="48" cy="178" r="4" fill="#34d399"/>
+  <text x="60" y="182" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11.5">Ollama MCP host</text>
+  <circle cx="48" cy="204" r="4" fill="#a78bfa"/>
+  <text x="60" y="208" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11.5">Loopback HTTP + Token</text>
+
+  <path d="M 214 155 L 266 155" fill="none" stroke="#67e8f9" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="266" cy="155" r="3.5" fill="#67e8f9"/>
+
+  <rect x="272" y="78" width="276" height="154" rx="10" fill="#131c2e" stroke="#67e8f9" stroke-opacity="0.7"/>
+  <rect x="288" y="94" width="38" height="38" rx="9" fill="url(#mcp-hub)"/>
+  <circle cx="307" cy="107" r="3.6" fill="#ffffff"/>
+  <circle cx="298" cy="121" r="3.2" fill="#ffffff" opacity="0.9"/>
+  <circle cx="316" cy="121" r="3.2" fill="#ffffff" opacity="0.9"/>
+  <line x1="307" y1="110" x2="298" y2="119" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="307" y1="110" x2="316" y2="119" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="338" y="110" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700">aporia-atelier-mcp</text>
+  <text x="338" y="126" fill="#cbd5e1" font-family="Inter, system-ui, sans-serif" font-size="10.5">33 tools · 6 resources · JSON-RPC 2.0</text>
+  <rect x="288" y="144" width="244" height="22" rx="5" fill="#0f172a" stroke="#67e8f9" stroke-opacity="0.45"/>
+  <text x="298" y="159" fill="#cffafe" font-family="monospace" font-size="10.5">zotero_client.py · HTTP + SQLite RO</text>
+  <rect x="288" y="172" width="244" height="22" rx="5" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="298" y="187" fill="#bae6fd" font-family="monospace" font-size="10.5">notebooklm_core.py · packets, delta</text>
+  <rect x="288" y="200" width="244" height="22" rx="5" fill="#0f172a" stroke="#34d399" stroke-opacity="0.45"/>
+  <text x="298" y="215" fill="#a7f3d0" font-family="monospace" font-size="10.5">suite_intel.py · vault + Zotero loopback</text>
+
+  <path d="M 548 155 L 600 155" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="600" cy="155" r="3.5" fill="#34d399"/>
+
+  <rect x="606" y="78" width="186" height="154" rx="10" fill="#111827" stroke="#334155"/>
+  <text x="622" y="102" fill="#34d399" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">3. LOCAL DATA</text>
+  <circle cx="626" cy="126" r="4" fill="#cc2936"/>
+  <text x="638" y="130" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11.5">Zotero API + zotero.sqlite</text>
+  <circle cx="626" cy="152" r="4" fill="#38bdf8"/>
+  <text x="638" y="156" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11.5">Better BibTeX citekeys</text>
+  <circle cx="626" cy="178" r="4" fill="#e879f9"/>
+  <text x="638" y="182" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11.5">Obsidian Markdown vault</text>
+  <circle cx="626" cy="204" r="4" fill="#fbbf24"/>
+  <text x="638" y="208" fill="#e2e8f0" font-family="Inter, system-ui, sans-serif" font-size="11.5">Ledger, inbox &amp; packets</text>
+</svg>

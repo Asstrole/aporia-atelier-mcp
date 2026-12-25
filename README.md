@@ -1,0 +1,164 @@
+<div align="center">
+
+<img src="docs/aporia-atelier-pill.svg" width="308" alt="Aporia Atelier">
+<br>
+<img src="docs/aporia-atelier-orb.svg" width="140" alt="Aporia Atelier Emblem (Beta)">
+<br>
+<img src="docs/release-date-badge.svg" height="26" alt="Public Beta Release · December 25, 2026">
+
+<h1>Aporia Atelier MCP</h1>
+
+<img src="docs/layer-badge.svg" height="26" alt="L5 · MCP BRIDGE">
+
+<p><strong>Layer 5 · Model Context Protocol Bridge Suite Plugin for Aporia Atelier</strong><br>
+<sub>Python 3.10+ · Zero Dependencies · <code>v1.2.0</code> · Local-First · Verbatim-Grounded</sub></p>
+
+<p><sub><a href="https://github.com/Asstrole/obsidian-taxonomy-zotero-sync">L0 · Zotero Desk</a> · <a href="https://github.com/Asstrole/zotero-library-sentinel">L0 · Sentinel</a> · <a href="https://github.com/Asstrole/obsidian-taxonomy-notetaker">L1 · Note-Taker</a> · <a href="https://github.com/Asstrole/obsidian-qualitative-studio">L1.5 · Qualitative</a> · <a href="https://github.com/Asstrole/obsidian-taxonomy-triage">L2 · Triage</a> · <a href="https://github.com/Asstrole/obsidian-taxonomy-constellation">L3 · Constellation</a> · <a href="https://github.com/Asstrole/obsidian-evidence-loom">L3.5 · Loom</a> · <a href="https://github.com/Asstrole/obsidian-citation-provenance">L4 · Provenance</a> · <a href="https://github.com/Asstrole/obsidian-atelier-organon">L5 · Organon</a> · <a href="https://github.com/Asstrole/obsidian-vault-fleet-sync">Fleet Sync</a> · <strong>MCP</strong></sub></p>
+
+<p><sub><strong>Jump to:</strong> <a href="#whats-new-in-v120">What's New</a> · <a href="#60-second-setup-prerequisites--installation">Install</a> · <a href="#tools-33-resources-6--prompts-6">Features</a> · <a href="#testing--privacy-gate">Privacy &amp; Security</a> · <a href="TESTING.md">Testing &amp; Status</a> · <a href="#citing-in-academic-work-apa-7th--bibtex">Cite (APA 7)</a> · <a href="CHANGELOG.md">Changelog</a></sub></p>
+
+</div>
+
+<!-- AA_BETA_CALLOUTS_START -->
+<table>
+  <tr>
+    <td width="86" align="center" valign="middle"><img src="docs/bento-beta-alert.svg" width="72" alt="Beta Alert"></td>
+    <td valign="middle"><strong>ALERT:</strong> This software is in <strong>Public Beta</strong>. Core workflows are feature-complete and heavily tested, though rough edges may remain: back up your vault and Zotero library first, and press <code>F4</code> (<strong>Organon Suite Doctor</strong>) or use the built-in reporting tools to file PII-scrubbed feedback effortlessly.</td>
+  </tr>
+  <tr>
+    <td width="86" align="center" valign="middle"><img src="docs/bento-suite-install.svg" width="72" alt="Suite Quick Install"></td>
+    <td valign="middle"><strong>NOTE:</strong> Bootstrap <strong>Vault Fleet Sync</strong> or <strong>Taxonomy Triage</strong> via <strong>BRAT</strong> (or a GitHub Release <code>.xpi</code> / <code>.zip</code>), then copy companion BRAT slugs in 1 click (or download Zotero <code>.xpi</code> releases) from <strong>Vault Fleet Sync</strong> or <strong>Taxonomy Triage&#39;s Command Center (Cockpit Tab)</strong>. Suggestions and feedback are encouraged for future updates.</td>
+  </tr>
+</table>
+<!-- AA_BETA_CALLOUTS_END -->
+
+**Aporia Atelier MCP** is a local-first, zero-dependency Python Model Context Protocol (MCP) server and opt-in loopback HTTP bridge connecting **Zotero**, **NotebookLM citation-anchored packets** (`[p. X | @citekey]`), and **Obsidian scholarly research vaults** across Antigravity, Claude Desktop, Cursor, VS Code, and Ollama MCP hosts.
+
+![Aporia Atelier MCP Architecture](docs/aporia-atelier-mcp-architecture.svg)
+
+![Aporia Atelier MCP End-to-End Scholarly Workflows](docs/mcp-client-workflows.svg)
+
+![Aporia Atelier MCP --init Wizard, 6 Native Prompts & IRB Shield](docs/mcp-init-and-prompts.svg)
+
+### What's New in v1.2.0
+
+- **Zero-Dependency `--init` Auto-Discovery Wizard:** Run `aporia-atelier-mcp --init` (`--mode hybrid|zotero-only`, `--client antigravity|claude|cursor|vscode`, `--dry-run`) to auto-discover Zotero data directories and Obsidian vaults, back up existing configs, and write clean MCP client entries in 60 seconds.
+- **6 Native MCP Scholarly Prompts (`prompts/list` & `prompts/get`):** Ships `lit-review-matrix`, `rebuttal-evidence-pack`, `viva-defense-grill`, `codebook-consistency-audit`, `delta-notebooklm-brief`, and `pre-submission-integrity-check`.
+- **Pipeline Cohesion & Study Chronicle MCP Intelligence (`get_pipeline_cohesion_report` Tool #32 + `get_study_chronicle` Tool #33):** Exposes live `L0 → L5` cross-stage pipeline cohesion diagnostics (`aporia://suite/cohesion`) and active Study Chronicle workflow memory + per-stage `L0.md`–`L5.md` snapshots (`aporia://suite/chronicle`) across both Obsidian vaults and Zotero Desktop loopback (`/aporia-atelier/suite`).
+- **Lincoln & Guba Audit Trail (`get_audit_trail` Tool #31 + `aporia://suite/audit-trail`) & Automatic IRB Shield:** Exposes `qs-ledger-v1` codebook transitions over MCP, hard-blocks `_IRB_Key_Local_Only/pseudonyms.json`, and automatically scrubs real participant identifiers from vault tool outputs whenever the local IRB Shield is armed.
+
+### What's New in v1.1.0
+
+- **Vault-Free & Hybrid Zotero Desktop Loopback Suite Intelligence (`/aporia-atelier/suite`):** `suite_health`, `get_taxonomy_palette`, `list_research_objectives`, and `search_coded_segments` now query Zotero Desktop's loopback endpoint via a proxy-immune `127.0.0.1`/`localhost` opener with recursive secret scrubbing—giving Zotero-only researchers full MCP suite intelligence even without `OBSIDIAN_VAULT_PATH`.
+- **Fail-Fast Packet Path Confinement & Subcode Parity:** `compile_notebooklm_packet` enforces `resolve_within_root` confinement inside `packets_dir` before issuing any Zotero requests, and `search_coded_segments` / `list_analytical_memos` parse `data-tnt-subcode` attributes and `linked_codes` frontmatter uniformly.
+
+## 60-Second Setup (Prerequisites & Installation)
+
+1. **Enable Zotero Local API (Step 0):** In Zotero Desktop (`7`, `8`, or `10`), open **Edit → Settings → Advanced** (macOS: **Zotero → Settings → Advanced**) and check **`Allow other applications on this computer to communicate with Zotero`** (`http://127.0.0.1:23119`).
+   - *Citekey Support:* Works out of the box with Zotero 8+ native `citationKey` fields and `Extra: Citation Key:` lines, and automatically accelerates lookups via **Better BibTeX** JSON-RPC if installed.
+   - *First Write Approval:* The first time an MCP client calls `authorize_writes` or `create_note`, Zotero Desktop displays a one-time confirmation dialog — click **Allow** inside Zotero to mint your local `0600` API key.
+2. **Install the CLI Entrypoint (macOS, Linux & Windows):**
+   ```bash
+   pip install .
+   # or isolated via uv / pipx:
+   uv tool install .
+   ```
+   This installs the cross-platform `aporia-atelier-mcp` executable on your `PATH`.
+
+## End-to-End Researcher Workflows
+
+1. **Citation-Grounded Literature Review:** Call `search` or `get_by_citekey` → pull PDF highlights and page numbers via `get_annotations` → format APA 7th references via `format` (every quote retains its exact Zotero item key and page label).
+2. **Delta NotebookLM Synthesis Loop:** Call `delta_notebooklm_packet` to compile `[p. X | @citekey]` bundles for newly added Zotero items → generate a grounded prompt via `generate_notebooklm_prompt` → after uploading to NotebookLM, record the sync via `manage_notebooklm_ledger` and capture syntheses back into Zotero via `save_notebooklm_synthesis`.
+3. **Obsidian & Vault-Free Suite Intelligence:** Point `OBSIDIAN_VAULT_PATH` at your research vault (or omit it entirely for Zotero-only mode via `/aporia-atelier/suite`) to query `suite_health`, `get_pipeline_cohesion_report`, `get_study_chronicle`, `get_taxonomy_palette`, `list_research_objectives`, `search_coded_segments` (9-slot highlights + `#subcode` chips), `list_analytical_memos`, and `get_provenance_summary` strictly read-only with automatic secret stripping.
+
+## Security Model
+
+- **Loopback Lock by Default**: `--http` binds strictly to loopback (`127.0.0.1`, `localhost`, `::1`). Non-loopback binds are refused unless `APORIA_ALLOW_NON_LOOPBACK=1` is explicitly set.
+- **Fail-Closed HTTP Write Auth (`APORIA_HTTP_TOKEN`)**: All `--http` write endpoints (`POST`) **require** `APORIA_HTTP_TOKEN` (`HTTP 403` if unset) and verify `Authorization: Bearer <token>` via `hmac.compare_digest`. Read-only `GET` endpoints also require the bearer token whenever `APORIA_HTTP_TOKEN` is configured.
+- **Scoped CORS**: Defaults to `http://127.0.0.1` (configurable via `APORIA_CORS_ORIGIN`, never `*` by default).
+- **Read-Only Mode**: Set `APORIA_MCP_ALLOW_WRITES=0` to block every write tool (`create_note`, `edit_tags`, `set_collection`, `create_collection`, `create_item`, `update_item`, `authorize_writes`, `save_notebooklm_synthesis`).
+- **Path Confinement & Secret Stripping**: `read_vault_note` resolves symlinks strictly inside `OBSIDIAN_VAULT_PATH`, blocks `.obsidian/`, `.git/`, `.env`, and credential/secret filenames, and all suite intelligence tools return only whitelisted non-secret keys (stripping `apiKey`/`token`/`secret`/`password`).
+
+## Environment Variables
+
+| Variable | Default | Purpose |
+| :--- | :--- | :--- |
+| `ZOTERO_BASE_URL` | `http://127.0.0.1:23119` | Zotero Local API base URL |
+| `ZOTERO_LIBRARY` | `users/0` | Target library path (`users/0` or `groups/<id>`) |
+| `ZOTERO_DATA_DIR` | *(unset)* | Optional path to Zotero data folder for read-only `zotero.sqlite` offline fallback |
+| `ZOTERO_LOCAL_API_KEY` | *(unset)* | Optional pre-authorized Zotero local API key |
+| `OBSIDIAN_VAULT_PATH` | *(unset)* | Path to your Obsidian vault for read-only Suite Intelligence |
+| `OBSIDIAN_CONFIG_DIR` | `.obsidian` | Custom Obsidian config directory name |
+| `APORIA_DATA_DIR` | `$XDG_DATA_HOME/aporia-atelier-mcp` | Local packets, ledger, and inbox directory |
+| `APORIA_CONFIG_DIR` | `$XDG_CONFIG_HOME/aporia-atelier-mcp` | Cached Zotero local API key directory (`0600`) |
+| `APORIA_MCP_HOST` | `127.0.0.1` | HTTP bridge bind host |
+| `APORIA_MCP_PORT` | `23120` | HTTP bridge bind port |
+| `APORIA_ALLOW_NON_LOOPBACK` | `0` | Must be `1` to bind non-loopback hosts |
+| `APORIA_HTTP_TOKEN` | *(unset)* | Bearer token for HTTP bridge (required for all HTTP write endpoints; enforces auth on `GET` when set) |
+| `APORIA_CORS_ORIGIN` | `http://127.0.0.1` | Allowed CORS origin for HTTP bridge |
+| `APORIA_MCP_ALLOW_WRITES` | `1` | Set `0` for strict read-only mode |
+
+## Tools (33), Resources (6) & Prompts (6)
+
+- **Zotero Library (16)**: `search` *(with offline `zotero.sqlite` RO fallback)*, `get_item`, `get_by_citekey`, `get_fulltext`, `get_annotations`, `get_notes`, `list_collections`, `list_tags`, `format`, `authorize_writes`, `create_note`, `edit_tags`, `set_collection`, `create_collection`, `create_item`, `update_item`.
+- **NotebookLM & Sync Ledger (7)**: `get_selected_in_zotero`, `compile_notebooklm_packet`, `delta_notebooklm_packet`, `save_notebooklm_synthesis`, `generate_notebooklm_prompt`, `manage_notebooklm_ledger`, `check_notebooklm_inbox`.
+- **Obsidian & Zotero Suite Intelligence (10, read-only, IRB-Scrubbed)**: `suite_health`, `get_taxonomy_palette`, `list_research_objectives`, `search_coded_segments`, `list_analytical_memos`, `get_provenance_summary`, `read_vault_note`, `get_audit_trail` *(Lincoln & Guba `qs-ledger-v1` codebook transitions)*, `get_pipeline_cohesion_report` *(Tool #32 — end-to-end `L0 → L5` stage handoff & drift telemetry)*, `get_study_chronicle` *(Tool #33 — active `L0 → L5` Study Chronicle & per-stage Markdown slice memory)*.
+- **MCP Resources (6)**: `aporia://suite/health`, `aporia://suite/cohesion`, `aporia://suite/chronicle`, `aporia://suite/palette`, `aporia://suite/objectives`, `aporia://suite/audit-trail`.
+- **Native MCP Scholarly Prompts (6)**: `lit-review-matrix`, `rebuttal-evidence-pack`, `viva-defense-grill`, `codebook-consistency-audit`, `delta-notebooklm-brief`, `pre-submission-integrity-check`.
+
+## Usage
+
+```bash
+# 60-second auto-discovery wizard (supports --dry-run, --mode hybrid|zotero-only)
+aporia-atelier-mcp --init --client claude --dry-run
+
+# Diagnostics (safe JSON, zero secrets)
+PYTHONPATH=src python3 -m aporia_atelier_mcp --doctor
+
+# Stdio MCP server (default)
+PYTHONPATH=src python3 -m aporia_atelier_mcp
+
+# Opt-in loopback HTTP bridge
+APORIA_HTTP_TOKEN="your-local-token" PYTHONPATH=src python3 -m aporia_atelier_mcp --http
+```
+
+Ready-to-edit client templates live in `configs/`:
+- `configs/antigravity.mcp.json`
+- `configs/claude_desktop_config.json`
+- `configs/cursor.mcp.json`
+- `configs/vscode.mcp.json`
+- `configs/ollama_mcphost.json`
+
+## Testing & Privacy Gate
+
+```bash
+python3 -m compileall -q src tests
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+python3 scripts/pii_gate.py
+```
+
+## Citing in Academic Work (APA 7th & BibTeX)
+
+Machine-readable citation metadata is available in [`CITATION.cff`](CITATION.cff) (used by GitHub's *Cite this repository* sidebar), and offline test scope plus Public Beta limitations are documented in [`TESTING.md`](TESTING.md).
+
+**APA 7th Edition (§10.10 Computer Software):**
+> Aporia Atelier. (2026). *Aporia Atelier MCP* (Version 1.2.0) [Computer software]. https://github.com/Asstrole/aporia-atelier-mcp
+
+**BibTeX:**
+```bibtex
+@software{aporia_atelier_aporia_atelier_mcp_2026,
+  author  = {{Aporia Atelier}},
+  title   = {Aporia Atelier MCP},
+  version = {1.2.0},
+  year    = {2026},
+  url     = {https://github.com/Asstrole/aporia-atelier-mcp},
+  license = {MIT}
+}
+```
+
+**Sample Methods-Section Transparency Note (adapt as needed):**
+> Literature organization and quote-to-source verification were conducted locally using *Aporia Atelier MCP* (Aporia Atelier, 2026). Direct quotations and page locators were verified deterministically against local source documents prior to manuscript compilation. *(If optional LLM features were used, specify the model/provider and note that model outputs were checked against deterministic text-layer matching and researcher review; if offline mode was used, note that zero external LLM or cloud requests were executed.)*
+
+## License
+
+MIT — Copyright (c) 2026 Aporia Atelier.

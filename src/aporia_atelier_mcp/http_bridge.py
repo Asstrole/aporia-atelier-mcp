@@ -40,8 +40,23 @@ def _is_valid_host_header(raw_host: str | None, allow_non_loopback: bool) -> boo
     return is_loopback_host(hostname)
 
 
-def _is_allowed_origin(raw_origin: str | None, cors_origin: str) -> bool:
-    """Allow absent Origin, Obsidian/Capacitor app origins, or exact configured cors_origin (no wildcard localhost ports)."""
+_EXT_ORIGIN_RE = re.compile(r"^(?:moz-extension|chrome-extension)://[A-Za-z0-9_-]{8,64}$", re.IGNORECASE)
+
+
+def _is_extension_origin(raw_origin: str | None) -> bool:
+    """Return True if raw_origin is a well-formed Firefox or Chromium extension origin."""
+    if not raw_origin:
+        return False
+    return bool(_EXT_ORIGIN_RE.fullmatch(raw_origin.strip()))
+
+
+def _is_allowed_origin(
+    raw_origin: str | None,
+    cors_origin: str,
+    *,
+    allow_extension_origin: bool = False,
+) -> bool:
+    """Allow absent Origin, Obsidian/Capacitor app origins, exact cors_origin, or token-gated WebExtension origins."""
     if raw_origin is None:
         return True
     origin = raw_origin.strip()
@@ -51,6 +66,8 @@ def _is_allowed_origin(raw_origin: str | None, cors_origin: str) -> bool:
         return True
     low = origin.lower()
     if low in {"app://obsidian.md", "capacitor://localhost"}:
+        return True
+    if allow_extension_origin and _is_extension_origin(origin):
         return True
     return False
 
@@ -69,8 +86,19 @@ def create_http_server(
         def log_message(self, fmt: str, *args: Any) -> None:
             return
 
+        def _has_valid_bearer_token(self) -> bool:
+            if not config.http_token:
+                return False
+            hdr = (self.headers.get("Authorization") or "").strip()
+            return hmac.compare_digest(hdr, f"Bearer {config.http_token}")
+
         def _send_cors(self) -> None:
-            self.send_header("Access-Control-Allow-Origin", config.cors_origin)
+            raw_origin = (self.headers.get("Origin") or "").strip()
+            if bool(config.http_token) and _is_extension_origin(raw_origin):
+                self.send_header("Access-Control-Allow-Origin", raw_origin)
+                self.send_header("Vary", "Origin")
+            else:
+                self.send_header("Access-Control-Allow-Origin", config.cors_origin)
             self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
             self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
             self.send_header("Access-Control-Max-Age", "86400")
@@ -103,11 +131,16 @@ def create_http_server(
             self.end_headers()
             self.wfile.write(raw)
 
-        def _check_host_and_origin(self) -> bool:
+        def _check_host_and_origin(self, *, is_preflight: bool = False) -> bool:
             if not _is_valid_host_header(self.headers.get("Host"), config.allow_non_loopback):
                 self._send_json(403, {"error": "Forbidden: invalid Host header (loopback required)."})
                 return False
-            if not _is_allowed_origin(self.headers.get("Origin"), config.cors_origin):
+            allow_ext = bool(config.http_token) if is_preflight else self._has_valid_bearer_token()
+            if not _is_allowed_origin(
+                self.headers.get("Origin"),
+                config.cors_origin,
+                allow_extension_origin=allow_ext,
+            ):
                 self._send_json(403, {"error": "Forbidden: unexpected Origin header."})
                 return False
             return True
@@ -160,7 +193,7 @@ def create_http_server(
             return data if isinstance(data, dict) else {"value": data}
 
         def do_OPTIONS(self) -> None:  # noqa: N802
-            if not self._check_host_and_origin():
+            if not self._check_host_and_origin(is_preflight=True):
                 return
             self.send_response(204)
             self._send_cors()

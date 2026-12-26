@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Aporia NotebookLM - Zotero Bridge</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="aa-pop-head">
+    <img src="icons/icon.svg" width="24" height="24" alt="Aporia">
+    <div>
+      <div class="aa-pop-title">APORIA · NOTEBOOKLM BRIDGE</div>
+      <div class="aa-pop-sub">Local Loopback Zotero 7-10 &amp; PDF Verifier</div>
+    </div>
+  </header>
+
+  <div id="statusBox" class="aa-status-box">Checking 127.0.0.1:23120…</div>
+
+  <section class="aa-field-grid">
+    <label class="aa-lbl" for="bridgePort">MCP HTTP Port</label>
+    <input id="bridgePort" class="aa-input" type="number" min="1024" max="65535" value="23120">
+
+    <label class="aa-lbl" for="httpToken">Bearer Token (<code>APORIA_HTTP_TOKEN</code>)</label>
+    <input id="httpToken" class="aa-input" type="password" placeholder="Paste local APORIA_HTTP_TOKEN">
+
+    <label class="aa-lbl" for="defaultCollection">Default Zotero Collection (optional)</label>
+    <input id="defaultCollection" class="aa-input" type="text" placeholder="Collection key or name">
+
+    <label class="aa-lbl" for="promptTemplate">Grounded Prompt Preset</label>
+    <select id="promptTemplate" class="aa-input">
+      <option value="synthesis_matrix">Synthesis Matrix ([@citekey, p. X])</option>
+      <option value="contradictions">Contradictions &amp; Tensions</option>
+      <option value="literature_review">Literature Review Draft</option>
+      <option value="research_gaps">Research Gaps &amp; Questions</option>
+      <option value="audio_overview_steering">Audio Overview Steering</option>
+    </select>
+  </section>
+
+  <div class="aa-btn-row">
+    <button id="saveCfgBtn" type="button" class="aa-btn is-primary">Save &amp; Test Bridge</button>
+    <button id="deltaBtn" type="button" class="aa-btn">Check Delta</button>
+  </div>
+
+  <div class="aa-btn-row">
+    <button id="copyPromptBtn" type="button" class="aa-btn">Copy Citekey Prompt</button>
+    <button id="verifyPageBtn" type="button" class="aa-btn is-cyan">Queue Synthesis Inbox</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

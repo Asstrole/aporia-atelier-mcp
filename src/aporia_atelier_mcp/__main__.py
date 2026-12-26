@@ -5,6 +5,7 @@ import argparse
 import dataclasses
 import json
 import os
+import shutil
 import signal
 import sys
 from pathlib import Path
@@ -117,6 +118,71 @@ def build_init_plan(
     }
 
 
+def install_antigravity_plugin(
+    *,
+    mode: str = "zotero-only",
+    vault_path: str | None = None,
+    plugin_dir: Path | None = None,
+    home: Path | None = None,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Install the bundled Antigravity plugin (plugin.json, skills, rules, mcp_config.json) cleanly."""
+    base_home = home or Path.home()
+    repo_root = Path(__file__).resolve().parent.parent.parent
+    target_dir = plugin_dir or (base_home / ".gemini" / "config" / "plugins" / "aporia-atelier-mcp")
+    plan = build_init_plan(
+        mode=mode,
+        client="antigravity",
+        vault_path=vault_path,
+        home=base_home,
+        probe_zotero=False,
+    )
+    server_cfg = dict(plan["config"]["mcpServers"]["aporia-atelier"])
+    env_cfg = dict(server_cfg.get("env") or {})
+    env_cfg["APORIA_MCP_ALLOW_WRITES"] = "1"
+    if not shutil.which("aporia-atelier-mcp"):
+        server_cfg["command"] = sys.executable
+        server_cfg["args"] = ["-m", "aporia_atelier_mcp"]
+        src_dir = repo_root / "src"
+        if src_dir.is_dir():
+            env_cfg["PYTHONPATH"] = str(src_dir)
+    server_cfg["env"] = env_cfg
+    mcp_payload = {"mcpServers": {"aporia-atelier": server_cfg}}
+
+    bundle_rel_files = [
+        "plugin.json",
+        "README.md",
+        "assets/logo.svg",
+        "skills/zotero-notebooklm/SKILL.md",
+        "rules/AGENTS.md",
+    ]
+    missing = [rel for rel in bundle_rel_files if not (repo_root / rel).is_file()]
+    if missing:
+        raise FileNotFoundError(f"Antigravity plugin bundle files missing from {repo_root}: {', '.join(missing)}")
+
+    if not dry_run:
+        target_dir.mkdir(parents=True, exist_ok=True)
+        for rel in bundle_rel_files:
+            src_fp = repo_root / rel
+            dst_fp = target_dir / rel
+            dst_fp.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src_fp, dst_fp)
+        (target_dir / "mcp_config.json").write_text(
+            json.dumps(mcp_payload, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+    return {
+        "installed": not dry_run,
+        "dry_run": dry_run,
+        "mode": mode,
+        "plugin_dir": str(target_dir),
+        "customization_uri": f"customization://{target_dir.name}",
+        "copied_files": [*bundle_rel_files, "mcp_config.json"],
+        "mcp_config": mcp_payload,
+    }
+
+
 def _doctor(config: AporiaConfig) -> dict[str, object]:
     mcp = AporiaMCPServer(config)
     zotero_reachable = False
@@ -146,15 +212,27 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--port", type=int, default=None, help="Override APORIA_MCP_PORT.")
     parser.add_argument("--doctor", action="store_true", help="Print safe JSON diagnostic report and exit.")
     parser.add_argument("--init", action="store_true", help="Run auto-discovery setup wizard and print ready-to-use MCP client config JSON.")
-    parser.add_argument("--mode", choices=["hybrid", "zotero-only"], default="hybrid", help="Mode for --init (default: hybrid).")
+    parser.add_argument("--install-antigravity-plugin", action="store_true", help="Install turnkey Antigravity plugin bundle (MCP + zotero-notebooklm skill + rules).")
+    parser.add_argument("--plugin-dir", default=None, help="Override target directory for --install-antigravity-plugin.")
+    parser.add_argument("--mode", choices=["hybrid", "zotero-only"], default="hybrid", help="Mode for --init or --install-antigravity-plugin (default: hybrid).")
     parser.add_argument("--client", choices=["antigravity", "claude", "cursor", "vscode"], default="antigravity", help="Target MCP host for --init.")
     parser.add_argument("--vault", default=None, help="Explicit Obsidian vault path override for --init.")
-    parser.add_argument("--dry-run", action="store_true", help="Preview --init output without writing files (default behavior).")
+    parser.add_argument("--dry-run", action="store_true", help="Preview --init or --install-antigravity-plugin output without writing files.")
     parser.add_argument("--version", action="store_true", help="Print version and exit.")
     args = parser.parse_args(argv)
 
     if args.version:
         print(f"{SERVER_NAME} {__version__}")
+        return 0
+
+    if args.install_antigravity_plugin:
+        res = install_antigravity_plugin(
+            mode=args.mode,
+            vault_path=args.vault,
+            plugin_dir=Path(args.plugin_dir).expanduser() if args.plugin_dir else None,
+            dry_run=args.dry_run,
+        )
+        print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0
 
     if args.init:

@@ -32,7 +32,9 @@
 </table>
 <!-- AA_BETA_CALLOUTS_END -->
 
-**Aporia Atelier MCP** is a local-first, zero-dependency Python Model Context Protocol (MCP) server and opt-in loopback HTTP bridge connecting **Zotero**, **NotebookLM citation-anchored packets** (`[p. X | @citekey]`), and **Obsidian scholarly research vaults** across Antigravity, Claude Desktop, Cursor, VS Code, and Ollama MCP hosts.
+**Aporia Atelier MCP** is a local-first, zero-dependency Python Model Context Protocol (MCP) server, turnkey **Antigravity Plugin**, and companion **Google NotebookLM Browser Extension** connecting **Zotero 7–10**, **NotebookLM citation-anchored packets** (`[p. X | @citekey]`), and optional **Obsidian scholarly research vaults** across Antigravity, Claude Desktop, Cursor, VS Code, and Ollama MCP hosts.
+
+> **Works 100% Standalone with Zotero + Google NotebookLM (Zero Obsidian Required):** You do **not** need Obsidian or any other Aporia Atelier plugin to use this repository. Out of the box (`--mode zotero-only`), it turns **Zotero Desktop + Google NotebookLM + your AI agent** into a citation-verified research loop: compiling `[p. X | @citekey]` page-anchored packets, auto-uploading or delta-syncing sources into `notebooklm.google.com`, fact-checking every `@citekey` and `[p. X]` claim in a NotebookLM synthesis against your real Zotero PDFs, and writing `@citekey`-linked notes + APA 7th bibliographies back into Zotero.
 
 ![Aporia Atelier MCP Architecture](docs/aporia-atelier-mcp-architecture.svg)
 
@@ -42,6 +44,8 @@
 
 ### What's New in v1.2.0
 
+- **Turnkey Antigravity Plugin Bundle (`plugin.json` + `skills/zotero-notebooklm/SKILL.md` + `rules/AGENTS.md`):** Install directly into Antigravity in one command (`PYTHONPATH=src python3 -m aporia_atelier_mcp --install-antigravity-plugin --mode zotero-only`) to unlock automated `notebooklm.google.com` browser packet upload, delta-sync, and forensic PDF page-level synthesis fact-checking.
+- **Companion `notebooklm.google.com` Browser Extension (`browser-extension/`, Manifest V3 for Firefox & Chrome/Chromium):** Adds a subtle local-loopback `Aporia · Zotero` dock on `notebooklm.google.com` (`127.0.0.1:23120`, token-authenticated) to queue NotebookLM responses for PDF claim verification (`Verify in Inbox`), save `@citekey`-linked notes with APA 7 references directly into Zotero (`Save to Zotero`), or copy `[p. X | @citekey]`-enforcing prompts (`Copy Citekey Prompt`).
 - **Zero-Dependency `--init` Auto-Discovery Wizard:** Run `aporia-atelier-mcp --init` (`--mode hybrid|zotero-only`, `--client antigravity|claude|cursor|vscode`, `--dry-run`) to auto-discover Zotero data directories and Obsidian vaults, back up existing configs, and write clean MCP client entries in 60 seconds.
 - **6 Native MCP Scholarly Prompts (`prompts/list` & `prompts/get`):** Ships `lit-review-matrix`, `rebuttal-evidence-pack`, `viva-defense-grill`, `codebook-consistency-audit`, `delta-notebooklm-brief`, and `pre-submission-integrity-check`.
 - **Pipeline Cohesion & Study Chronicle MCP Intelligence (`get_pipeline_cohesion_report` Tool #32 + `get_study_chronicle` Tool #33):** Exposes live `L0 → L5` cross-stage pipeline cohesion diagnostics (`aporia://suite/cohesion`) and active Study Chronicle workflow memory + per-stage `L0.md`–`L5.md` snapshots (`aporia://suite/chronicle`) across both Obsidian vaults and Zotero Desktop loopback (`/aporia-atelier/suite`).
@@ -64,6 +68,18 @@
    uv tool install .
    ```
    This installs the cross-platform `aporia-atelier-mcp` executable on your `PATH`.
+3. **One-Command Antigravity Plugin Install (Optional, Standalone or Hybrid):**
+   ```bash
+   # Standalone Zotero + NotebookLM (no Obsidian required):
+   PYTHONPATH=src python3 -m aporia_atelier_mcp --install-antigravity-plugin --mode zotero-only
+
+   # Or Hybrid Zotero + NotebookLM + Obsidian Vault:
+   PYTHONPATH=src python3 -m aporia_atelier_mcp --install-antigravity-plugin --mode hybrid
+   ```
+   Installs `plugin.json`, `mcp_config.json`, `skills/zotero-notebooklm/SKILL.md`, and `rules/AGENTS.md` into `~/.gemini/config/plugins/aporia-atelier-mcp`.
+4. **Companion `notebooklm.google.com` Browser Extension (Optional, Firefox & Chrome/Chromium):**
+   - Start the token-protected loopback bridge: `APORIA_HTTP_TOKEN="your-local-token" aporia-atelier-mcp --http`
+   - Load [`browser-extension/`](browser-extension/README.md) unpacked in Chrome/Edge/Brave (`chrome://extensions`) or Firefox (`about:debugging`), or package `dist/aporia-notebooklm-bridge-v1.2.0.zip` via `python3 scripts/build_webextension.py`.
 
 ## End-to-End Researcher Workflows
 

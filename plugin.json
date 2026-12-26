@@ -1,0 +1,18 @@
+{
+  "name": "aporia-atelier-mcp",
+  "displayName": "Zotero, NotebookLM & Aporia Atelier Research Bridge",
+  "version": "1.2.0",
+  "description": "Standalone Zotero 7-10 & Google NotebookLM page-anchored ([p. X | @citekey]) research bridge and optional Obsidian L0-L5 Suite Intelligence MCP server with automated NotebookLM upload, PDF claim verification, and APA 7 write-back.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Aporia Atelier",
+    "url": "https://aporiaatelier.org"
+  },
+  "homepage": "https://aporiaatelier.org",
+  "repository": "https://github.com/Asstrole/aporia-atelier-mcp",
+  "suggestedPrompts": [
+    "Compile a [p. X | @citekey] NotebookLM source packet from my active Zotero selection and upload it to NotebookLM",
+    "Check my NotebookLM inbox and verify every @citekey and [p. X] page citation against my Zotero PDFs",
+    "Search my Zotero library for papers on my topic, summarize their annotations with page numbers, and format an APA 7 reference list"
+  ]
+}

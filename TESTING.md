@@ -9,7 +9,7 @@ This document describes what is tested automatically in **Aporia Atelier MCP** (
 
 ## 1. Repository-Local Automated Tests (Runnable Offline)
 
-Anyone cloning this repository can run the full local test suite (`38` passing unit and regression assertions across `9` test files) with zero API keys or companion plugins installed:
+Anyone cloning this repository can run the full local test suite (`42` passing unit and regression assertions across `10` test files) with zero API keys or companion plugins installed:
 
 ```bash
 git clone https://github.com/Asstrole/aporia-atelier-mcp.git
@@ -21,6 +21,7 @@ python3 scripts/pii_gate.py
 
 ### Test Files in This Repository
 
+- `tests/test_antigravity_plugin_and_webext.py`
 - `tests/test_battery03_wave2_hardening.py`
 - `tests/test_config_and_security.py`
 - `tests/test_mcp_and_http.py`

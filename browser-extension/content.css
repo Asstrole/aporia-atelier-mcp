@@ -1,0 +1,115 @@
+.aa-nlm-dock {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.aa-nlm-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(139, 92, 246, 0.55);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(9, 14, 26, 0.98));
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(2, 6, 23, 0.45);
+}
+
+.aa-nlm-toggle:hover {
+  border-color: #a78bfa;
+  color: #ffffff;
+}
+
+.aa-nlm-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #64748b;
+}
+
+.aa-nlm-led.is-online {
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+}
+
+.aa-nlm-led.is-offline {
+  background: #f59e0b;
+}
+
+.aa-nlm-dock.is-collapsed .aa-nlm-panel {
+  display: none;
+}
+
+.aa-nlm-panel {
+  width: 304px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.97), rgba(9, 14, 26, 0.99));
+  color: #cbd5e1;
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.55);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.aa-nlm-btn {
+  flex: 1 1 auto;
+  padding: 6px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(30, 41, 59, 0.85);
+  color: #f1f5f9;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.aa-nlm-btn.is-verify {
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #bae6fd;
+}
+
+.aa-nlm-btn.is-save {
+  border-color: rgba(52, 211, 153, 0.5);
+  color: #a7f3d0;
+}
+
+.aa-nlm-btn.is-prompt {
+  border-color: rgba(167, 139, 250, 0.5);
+  color: #ddd6fe;
+}
+
+.aa-nlm-btn:hover {
+  background: rgba(51, 65, 85, 0.95);
+}
+
+.aa-nlm-status {
+  flex: 1 1 100%;
+  margin-top: 2px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(2, 6, 23, 0.65);
+  font-size: 11px;
+  line-height: 1.38;
+  color: #94a3b8;
+}
+
+.aa-nlm-status.is-ok {
+  color: #a7f3d0;
+}
+
+.aa-nlm-status.is-error {
+  color: #fcd34d;
+}

@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Aporia NotebookLM - Zotero Bridge",
+  "short_name": "Aporia Bridge",
+  "version": "1.2.0",
+  "description": "Local-first loopback bridge connecting Google NotebookLM to Zotero 7-10 via Aporia Atelier MCP (:23120) for [p. X | @citekey] PDF claim verification and @citekey-linked Zotero note capture.",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg",
+    "128": "icons/icon.svg"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:23120/*",
+    "http://localhost:23120/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "action": {
+    "default_title": "Aporia NotebookLM - Zotero Bridge",
+    "default_popup": "popup.html",
+    "default_icon": "icons/icon.svg"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://notebooklm.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{d74a0e12-8b91-4c7a-9e54-2f10a9e4c120}",
+      "strict_min_version": "109.0"
+    }
+  }
+}

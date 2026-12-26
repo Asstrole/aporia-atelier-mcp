@@ -201,7 +201,8 @@ def markdown_to_zotero_html(text: str) -> str:
             if not in_list:
                 out.append("<ul>")
                 in_list = True
-            out.append(f"<li>{re.sub(r'^\s*[-*]\s+', '', esc)}</li>")
+            item_body = re.sub(r"^\s*[-*]\s+", "", esc)
+            out.append(f"<li>{item_body}</li>")
             continue
         if in_list:
             out.append("</ul>")

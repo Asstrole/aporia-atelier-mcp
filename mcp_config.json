@@ -4,7 +4,7 @@
       "command": "aporia-atelier-mcp",
       "args": [],
       "env": {
-        "ZOTERO_BASE_URL": "http://127.0.0.1:23119",
+        "ZOTERO_BASE_URL": "http://localhost:23119",
         "APORIA_MCP_ALLOW_WRITES": "1"
       }
     }

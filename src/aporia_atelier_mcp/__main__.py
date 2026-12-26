@@ -89,7 +89,7 @@ def build_init_plan(
         except Exception:  # noqa: BLE001
             zotero_reachable = False
 
-    env_block: dict[str, str] = {"ZOTERO_BASE_URL": "http://127.0.0.1:23119"}
+    env_block: dict[str, str] = {"ZOTERO_BASE_URL": "http://localhost:23119"}
     if z_dir:
         env_block["ZOTERO_DATA_DIR"] = z_dir
     if chosen_vault:

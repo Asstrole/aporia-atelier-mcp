@@ -7,7 +7,7 @@
         "PYTHONPATH": "/path/to/aporia-atelier-mcp/src",
         "OBSIDIAN_VAULT_PATH": "/path/to/your/vault",
         "ZOTERO_DATA_DIR": "/path/to/Zotero",
-        "ZOTERO_BASE_URL": "http://127.0.0.1:23119",
+        "ZOTERO_BASE_URL": "http://localhost:23119",
         "APORIA_MCP_ALLOW_WRITES": "1"
       }
     }

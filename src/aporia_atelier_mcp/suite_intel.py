@@ -1150,6 +1150,33 @@ class SuiteIntelligence:
         provenance_audited_notes = 0
         visual_books = 0
 
+        custom_fm_keys: dict[str, str] = {}
+        if root:
+            fm_cfg_path = root / ".obsidian" / "aporia-frontmatter-map.json"
+            if fm_cfg_path.is_file():
+                try:
+                    raw_cfg = json.loads(fm_cfg_path.read_text(encoding="utf-8", errors="replace"))
+                    if isinstance(raw_cfg, dict) and isinstance(raw_cfg.get("keys"), dict):
+                        custom_fm_keys = {str(k): str(v).strip().lower() for k, v in raw_cfg["keys"].items() if v}
+                except Exception:
+                    custom_fm_keys = {}
+        lit_tokens = tuple(dict.fromkeys([
+            f"{custom_fm_keys.get('citekey', 'citekey')}:",
+            f"{custom_fm_keys.get('zoteroKey', 'zotero-key')}:",
+            "citekey:",
+            "citationkey:",
+            "citation-key:",
+            "zotero-key:",
+            "zotero_key:",
+            "aporia_citekey:",
+            "aporia_zotero_key:",
+        ]))
+        audit_tokens = tuple(dict.fromkeys([
+            f"{custom_fm_keys.get('auditStatus', 'audit_status')}:",
+            "audit_status:",
+            "aporia_audit_status:",
+            "tct_audit:",
+        ]))
         if root:
             for rel, fp in self._iter_markdown_files():
                 if rel.lower().endswith(".excalidraw.md"):
@@ -1161,11 +1188,11 @@ class SuiteIntelligence:
                     continue
                 fm_raw, _ = _frontmatter_end(head)
                 low_fm = fm_raw.lower()
-                if "citekey:" in low_fm or "zotero-key:" in low_fm or "zotero_key:" in low_fm:
+                if any(tok in low_fm for tok in lit_tokens):
                     lit_notes += 1
                 if "<!-- tnt_sync_start -->" in head.lower():
                     sync_zoned_notes += 1
-                if "tct_audit:" in low_fm:
+                if any(tok in low_fm for tok in audit_tokens):
                     provenance_audited_notes += 1
 
         all_segs = self._scan_vault_coded_segments()

@@ -32,7 +32,7 @@
 </table>
 <!-- AA_BETA_CALLOUTS_END -->
 
-**Aporia Atelier MCP** is a local-first, zero-dependency Python Model Context Protocol (MCP) server, turnkey **Antigravity Plugin**, and companion **Google NotebookLM Browser Extension** connecting **Zotero 7–10**, **NotebookLM citation-anchored packets** (`[p. X | @citekey]`), and optional **Obsidian scholarly research vaults** across Antigravity, Claude Desktop, Cursor, VS Code, and Ollama MCP hosts.
+**Aporia Atelier MCP** is a local-first, zero-dependency Python Model Context Protocol (MCP) server, turnkey **Antigravity Plugin**, and companion **Google NotebookLM Browser Extension** connecting **Zotero 7–11**, **NotebookLM citation-anchored packets** (`[p. X | @citekey]`), and optional **Obsidian scholarly research vaults** across Antigravity, Claude Desktop, Cursor, VS Code, and Ollama MCP hosts.
 
 > **Works 100% Standalone with Zotero + Google NotebookLM (Zero Obsidian Required):** You do **not** need Obsidian or any other Aporia Atelier plugin to use this repository. Out of the box (`--mode zotero-only`), it turns **Zotero Desktop + Google NotebookLM + your AI agent** into a citation-verified research loop: compiling `[p. X | @citekey]` page-anchored packets, auto-uploading or delta-syncing sources into `notebooklm.google.com`, fact-checking every `@citekey` and `[p. X]` claim in a NotebookLM synthesis against your real Zotero PDFs, and writing `@citekey`-linked notes + APA 7th bibliographies back into Zotero.
 

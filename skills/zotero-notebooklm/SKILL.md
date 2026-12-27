@@ -1,6 +1,6 @@
 ---
 name: zotero-notebooklm
-description: Standalone Zotero 7-10 and Google NotebookLM research workflows (plus optional Obsidian L0-L5 Suite Intelligence) via the aporia-atelier MCP server — literature search, PDF annotation digests, literature-review matrices, APA 7/BibTeX citation formatting, [p. X | @citekey] NotebookLM packet compilation and delta-sync, automated browser upload to notebooklm.google.com, forensic PDF page-level fact-checking of NotebookLM syntheses, and @citekey-linked Zotero note write-back. Use whenever the user mentions Zotero, NotebookLM, their library, a citekey (@author2024), saved papers, PDF highlights/annotations, or academic citations.
+description: Standalone Zotero 7-11 and Google NotebookLM research workflows (plus optional Obsidian L0-L5 Suite Intelligence) via the aporia-atelier MCP server — literature search, PDF annotation digests, literature-review matrices, APA 7/BibTeX citation formatting, [p. X | @citekey] NotebookLM packet compilation and delta-sync, automated browser upload to notebooklm.google.com, forensic PDF page-level fact-checking of NotebookLM syntheses, and @citekey-linked Zotero note write-back. Use whenever the user mentions Zotero, NotebookLM, their library, a citekey (@author2024), saved papers, PDF highlights/annotations, or academic citations.
 ---
 
 # Zotero ↔ AI Agent ↔ Google NotebookLM Research Workflows

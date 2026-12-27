@@ -3,7 +3,7 @@
   "name": "Aporia NotebookLM - Zotero Bridge",
   "short_name": "Aporia Bridge",
   "version": "1.2.0",
-  "description": "Local-first loopback bridge connecting Google NotebookLM to Zotero 7-10 via Aporia Atelier MCP (:23120) for [p. X | @citekey] PDF claim verification and @citekey-linked Zotero note capture.",
+  "description": "Local-first loopback bridge connecting Google NotebookLM to Zotero 7-11 via Aporia Atelier MCP (:23120) for [p. X | @citekey] PDF claim verification and @citekey-linked Zotero note capture.",
   "icons": {
     "48": "icons/icon.svg",
     "96": "icons/icon.svg",

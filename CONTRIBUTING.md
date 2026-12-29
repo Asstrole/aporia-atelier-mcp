@@ -22,7 +22,7 @@ python3 scripts/pii_gate.py
 - Keep the runtime 100% Python 3.10+ standard library (zero third-party runtime dependencies).
 - Enforce loopback-only HTTP binding by default, fail-closed `APORIA_HTTP_TOKEN` enforcement on all HTTP write endpoints, `Host`/Origin DNS-rebinding guards, `resolve_within_root` symlink confinement, and universal recursive IRB + secret scrubbing (`_scrub_output`) across all tools and resources.
 - Use synthetic zero-PII fixtures only in `tests/`.
-- **Shared Module Byte-Parity (`cmp -s`):** Shared pure-JS cores and cross-app `pipeline-guide-*` modules across the 16-repository Aporia Atelier suite must remain byte-identical across every consuming repository and pass all unit tests + Zero-PII checks before opening a pull request.
+- **Shared Module Byte-Parity (`cmp -s`):** Shared pure-JS cores and cross-app `pipeline-guide-*` modules across the 18-repository Aporia Atelier suite must remain byte-identical across every consuming repository and pass all unit tests + Zero-PII checks before opening a pull request.
 
 ## Pull Requests
 
